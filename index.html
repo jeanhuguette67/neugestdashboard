@@ -5,13 +5,13 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Segoe UI",Arial,sans-serif;color:#fff}
-.logo{position:fixed;top:28px;right:36px;height:76px;z-index:9}
+.logo{position:fixed;top:20px;right:36px;height:230px;object-fit:contain;z-index:9;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fffc) drop-shadow(0 2px 8px #0008)}
 body.ct .logo{display:none}
 /* ---------- OVERLAY ---------- */
 body.ov{background:transparent;overflow:hidden}
-.wrap{position:fixed;left:40px;bottom:40px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.wrap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
 .chip{background:#0b0f1acc;padding:3px 16px;border-radius:14px;font-size:17px;letter-spacing:1px;text-transform:uppercase}
-.hl{display:flex;border-radius:12px 12px 0 0;overflow:hidden;background:#15185f;box-shadow:0 4px 18px #0008;margin-left:30px}
+.hl{display:flex;border-radius:12px 12px 0 0;overflow:hidden;background:#15185f;box-shadow:0 4px 18px #0008}
 .hl>div{padding:6px 18px;display:flex;flex-direction:column;justify-content:center}
 .hl .a{background:var(--c);min-width:260px}.hl b{font-size:22px;text-transform:uppercase}.hl small{font-size:15px;text-transform:uppercase;opacity:.9}
 .hl .b{text-align:center;background:#15185f}.hl .b b{font-size:32px;line-height:1}
