@@ -5,47 +5,60 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Segoe UI",Arial,sans-serif;color:#fff}
+.logo{position:fixed;top:28px;right:36px;height:76px;z-index:9}
+body.ct .logo{display:none}
 /* ---------- OVERLAY ---------- */
 body.ov{background:transparent;overflow:hidden}
-.wrap{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
-.chip{background:#111c;padding:3px 14px;border-radius:12px 12px 0 0;font-size:18px;letter-spacing:1px;text-transform:uppercase}
-.bar{display:flex;align-items:stretch;background:#0b0f1ae6;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0008;font-weight:700}
-.team{display:flex;align-items:center;gap:18px;padding:0 20px;min-width:330px;border-bottom:7px solid var(--c);justify-content:space-between}
-.team.r{flex-direction:row-reverse}
-.n{font-size:30px;text-transform:uppercase;letter-spacing:1px}
-.s{font-size:58px;min-width:76px;text-align:center;background:var(--c);padding:0 10px;margin:8px -20px 8px 0;border-radius:6px}
-.team.r .s{margin:8px 0 8px -20px}
-.s.pop{animation:pop .5s}
+.wrap{position:fixed;left:40px;bottom:40px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chip{background:#0b0f1acc;padding:3px 16px;border-radius:14px;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.hl{display:flex;border-radius:12px 12px 0 0;overflow:hidden;background:#15185f;box-shadow:0 4px 18px #0008;margin-left:30px}
+.hl>div{padding:6px 18px;display:flex;flex-direction:column;justify-content:center}
+.hl .a{background:var(--c);min-width:260px}.hl b{font-size:22px;text-transform:uppercase}.hl small{font-size:15px;text-transform:uppercase;opacity:.9}
+.hl .b{text-align:center;background:#15185f}.hl .b b{font-size:32px;line-height:1}
+.bar{display:flex;height:84px;border-radius:44px;overflow:hidden;box-shadow:0 6px 24px #000a;font-weight:700;background:#15185f}
+.tb{display:flex;align-items:center;gap:18px;padding:0 28px;min-width:310px;justify-content:space-between;background:var(--c)}
+.tb.r{flex-direction:row-reverse}
+.n{font-size:28px;text-transform:uppercase;letter-spacing:1px}
+.s{font-size:54px;font-variant-numeric:tabular-nums}.s.pop{animation:pop .5s}
 @keyframes pop{30%{transform:scale(1.35)}}
-.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 26px;background:#000a;min-width:150px}
-.per{font-size:22px;color:#ffd166}.clk{font-size:46px;font-variant-numeric:tabular-nums}
-.sub{display:flex;gap:40px;font-size:18px;background:#0b0f1acc;padding:4px 22px;border-radius:0 0 10px 10px}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff3;margin:0 2px;vertical-align:-1px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;min-width:140px;background:#15185f}
+.per{font-size:20px;color:#ffd166;line-height:1}.clk{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sub{align-self:stretch;display:flex;justify-content:space-between;gap:30px;font-size:17px;background:#0b0f1acc;padding:3px 22px;border-radius:14px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:#fff3;margin:0 2px;vertical-align:-1px}
 .dot.on{background:#ffd166}.dot.red{background:#ff4d4d}
-.stats{position:fixed;top:40px;left:50%;transform:translateX(-50%);display:flex;background:#0b0f1af0;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0008}
-.col{min-width:360px;padding:12px 22px 16px;border-top:8px solid var(--c)}
-.col+.col{border-left:1px solid #fff2}
-.col h4{font-size:26px;text-transform:uppercase;margin-bottom:6px}
-.pl{display:flex;gap:12px;font-size:24px;padding:3px 0}
-.pl i{font-style:normal;color:#9aa;min-width:34px}.pl span{flex:1}.pl b{color:#ffd166}
+.tmb{position:fixed;top:36px;left:40px;display:flex;align-items:stretch;border-radius:40px;overflow:hidden;background:#15185f;box-shadow:0 6px 24px #0008;font-weight:700;height:68px}
+.tmb>div{display:flex;flex-direction:column;justify-content:center;padding:0 24px}
+.tmb b{font-size:28px;letter-spacing:1px}.tmb small{font-size:15px;text-transform:uppercase;opacity:.9}
+.tmb .sc{flex-direction:row;align-items:center;gap:0;padding:0}.tmb .sc span{font-size:36px;padding:0 16px;height:100%;display:flex;align-items:center}
+.half{position:fixed;inset:0;background:#080c1cf0;display:flex;flex-direction:column;align-items:center;padding:34px 90px 30px}
+.hpill{background:#262a86;border-radius:40px;padding:8px 60px;font-size:34px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.hsc{display:flex;align-items:center;gap:40px;margin:18px 0 20px}
+.hsc .hn{font-size:34px;font-weight:700;text-transform:uppercase;padding:6px 26px;border-radius:12px;background:var(--c);min-width:300px;text-align:center}
+.hsc .hs{font-size:120px;font-weight:700;line-height:1;min-width:150px;text-align:center}
+.cols{display:flex;gap:40px;width:100%}
+.col{flex:1;border-top:8px solid var(--c);background:#ffffff0d;border-radius:0 0 10px 10px;padding:8px 22px 12px}
+.pl{display:grid;grid-template-columns:60px 1fr 90px 90px;font-size:26px;padding:3px 0;border-bottom:1px solid #ffffff14}
+.pl.h{font-size:16px;color:#9aa;text-transform:uppercase;border:0}.pl b{color:#ffd166;text-align:center}.pl em{font-style:normal;text-align:center}.pl i{font-style:normal;color:#9aa}
+.pl.h span:nth-child(n+3){text-align:center}
 /* ---------- CONTROL ---------- */
 body.ct{background:#14161c;padding:12px;font-size:14px}
 .ct h3{font-size:13px;color:#9aa;margin:10px 0 6px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
 .card{background:#1e222b;border-radius:8px;padding:10px}
 .ct button{background:#2f3645;color:#fff;border:0;border-radius:6px;padding:8px 11px;margin:2px;font-size:15px;cursor:pointer}
-.ct button:hover{background:#44506a}.ct button.big{background:#2a9d5c}.ct button.stop{background:#c0392b}
+.ct button:hover{background:#44506a}.ct button.big{background:#2a9d5c}.ct button.stop{background:#c0392b}.ct button.warn{background:#d68910}
 .ct input{background:#0d0f14;color:#fff;border:1px solid #3a4152;border-radius:6px;padding:6px;width:100%;margin-bottom:4px}
-.ct input[type=color]{padding:0;height:28px}
-.row{display:flex;gap:6px;align-items:center}.big-n{font-size:34px;font-weight:700;text-align:center}
-.pr{margin-bottom:2px}.pr button{padding:5px 9px;margin:1px}.pr input{margin:0}
+.ct input[type=color]{padding:0;height:28px}.ct input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.big-n{font-size:34px;font-weight:700;text-align:center}
+.pr{flex-wrap:nowrap;margin-bottom:2px}.pr button{padding:5px 8px;margin:1px}.pr input{margin:0}.pr .nm{width:42px}.pr b{min-width:24px;text-align:center}
 </style></head>
 <body>
+<img class="logo" src="logo.png" alt="" onerror="this.style.display='none'">
 <div id="app"></div>
 <script>
 const KEY='neugets-score', bc=new BroadcastChannel('neugets');
-const mkP=()=>Array.from({length:8},()=>({n:'',name:'',pts:0}));
-const def=()=>({sport:'basket',period:1,clockMs:600000,running:false,t0:0,sh:0,sa:0,srv:'h',showStats:false,
+const mkP=()=>Array.from({length:8},()=>({n:'',name:'',pts:0,f:0}));
+const def=()=>({sport:'basket',period:1,clockMs:600000,running:false,t0:0,sh:0,sa:0,srv:'h',showStats:false,autoHl:true,flash:null,tmShow:null,
  title:'UNSS · Journal des Neugets',p:{h:mkP(),a:mkP()},
  h:{n:'Lycée',s:0,f:0,t:0,c:'#e63946'},a:{n:'Adversaire',s:0,f:0,t:0,c:'#1d70f5'}});
 let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=def()}
@@ -57,51 +70,66 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}bc.postMessage(S);render()}
 const per=()=>S.sport==='volley'?'Set '+(S.sh+S.sa+1):(S.period>4?'Prol.':'Q'+S.period);
-let prev={h:0,a:0};
+const hTitle=()=>S.period===2?'Mi-temps':S.period===4?'Fin du match':S.period>4?'Fin de la prolongation':'Fin du Q'+S.period;
+const LBL={1:'Lancer franc',2:'Panier à 2 points',3:'Panier à 3 points'};
 const dots=(n,max,cls)=>Array.from({length:max},(_,i)=>'<span class="dot '+(i<n?cls:'')+'"></span>').join('');
+let prev={h:0,a:0},hlShown=false;
+const flashOn=()=>S.flash&&Date.now()-S.flash.ts<6000;
 
 function renderOv(){
  const v=S.sport==='volley', pop=k=>S[k].s!==prev[k]?' pop':'';
- const team=(k,r)=>`<div class="team${r?' r':''}" style="--c:${S[k].c}"><span class="n">${esc(S[k].n)}</span><span class="s${pop(k)}">${S[k].s}</span></div>`;
- const sub=k=>(v?`Sets ${dots(S['s'+k],3,'on')} · `:`Fautes ${dots(S[k].f,5,S[k].f>=5?'red':'on')} · `)+`TM ${dots(S[k].t,v?2:3,'on')}${v&&S.srv===k?' 🏐':''}`;
- const col=k=>{const r=S.p[k].filter(p=>p.n||p.name).sort((a,b)=>b.pts-a.pts);
-  return `<div class="col" style="--c:${S[k].c}"><h4>${esc(S[k].n)} · ${S[k].s} pts</h4>`+
-  (r.map(p=>`<div class="pl"><i>${esc(p.n)}</i><span>${esc(p.name)}</span><b>${p.pts}</b></div>`).join('')||'<div class="pl"><span>—</span></div>')+'</div>'};
- $('app').innerHTML=`<div class="wrap"><div class="chip">${esc(S.title)}</div>
- <div class="bar">${team('h')}<div class="mid"><div class="per">${per()}</div>${v?'':'<div class="clk">'+fmt(rem())+'</div>'}</div>${team('a',1)}</div>
- <div class="sub"><span>${sub('h')}</span><span>${sub('a')}</span></div></div>`+
- (S.showStats&&!v?`<div class="stats">${col('h')}${col('a')}</div>`:'');
  prev={h:S.h.s,a:S.a.s};
+ if(S.showStats&&!v){
+  const col=k=>`<div class="col" style="--c:${S[k].c}"><div class="pl h"><span>N°</span><span>Joueur</span><span>Points</span><span>Fautes</span></div>`+
+   (S.p[k].filter(p=>p.n||p.name).sort((a,b)=>b.pts-a.pts).map(p=>`<div class="pl"><i>${esc(p.n)}</i><span>${esc(p.name)}</span><b>${p.pts}</b><em>${p.f||0}</em></div>`).join('')||'<div class="pl"><i></i><span>—</span></div>')+'</div>';
+  $('app').innerHTML=`<div class="half"><div class="hpill">${hTitle()}</div>
+   <div class="hsc"><div class="hn" style="--c:${S.h.c}">${esc(S.h.n)}</div><div class="hs">${S.h.s}</div><div class="hs">${S.a.s}</div><div class="hn" style="--c:${S.a.c}">${esc(S.a.n)}</div></div>
+   <div class="cols">${col('h')}${col('a')}</div></div>`;
+  return}
+ const team=(k,r)=>`<div class="tb${r?' r':''}" style="--c:${S[k].c}"><span class="n">${esc(S[k].n)}</span><span class="s${pop(k)}">${S[k].s}</span></div>`;
+ const sub=k=>(v?`Sets ${dots(S['s'+k],3,'on')} · `:`Fautes ${dots(S[k].f,5,S[k].f>=5?'red':'on')} · `)+`TM ${dots(S[k].t,v?2:3,'on')}${v&&S.srv===k?' 🏐':''}`;
+ hlShown=!!flashOn();
+ let top=`<div class="chip">${esc(S.title)}</div>`;
+ if(hlShown){const f=S.flash,p=S.p[f.k][f.i];
+  top=`<div class="hl"><div class="a" style="--c:${S[f.k].c}"><b>${p.n?'#'+esc(p.n)+' ':''}${esc(p.name||'Joueur')}</b><small>${LBL[f.d]||''}</small></div><div class="b"><b>${p.pts}</b><small>PTS</small></div></div>`}
+ const tm=S.tmShow?`<div class="tmb"><div style="background:${S[S.tmShow].c}"><small>${esc(S[S.tmShow].n)}</small><b>TEMPS MORT</b></div><div class="sc"><span style="background:${S.h.c}">${S.h.s}</span><span style="background:${S.a.c}">${S.a.s}</span></div></div>`:'';
+ $('app').innerHTML=tm+`<div class="wrap">${top}
+ <div class="bar">${team('h')}<div class="mid"><div class="per">${per()}</div>${v?'':'<div class="clk">'+fmt(rem())+'</div>'}</div>${team('a',1)}</div>
+ <div class="sub"><span>${sub('h')}</span><span>${sub('a')}</span></div></div>`;
 }
-const tickOv=()=>{const c=document.querySelector('.clk');if(c)c.textContent=fmt(rem())};
+const tickOv=()=>{if(S.sport!=='volley'&&!S.showStats&&hlShown!==!!flashOn())return renderOv();const c=document.querySelector('.clk');if(c)c.textContent=fmt(rem())};
 
 /* ---- actions ---- */
 const add=(k,f,d)=>{S[k][f]=Math.max(0,S[k][f]+d);save()};
-function pl(k,i,d){const P=S.p[k][i];if(P.pts+d<0)return;P.pts+=d;S[k].s=Math.max(0,S[k].s+d);save()}
-function clock(){if(S.running){S.clockMs=rem();S.running=false}else if(S.clockMs>0){S.t0=Date.now();S.running=true}save()}
+function pl(k,i,d){const P=S.p[k][i];if(P.pts+d<0)return;P.pts+=d;S[k].s=Math.max(0,S[k].s+d);if(d>0&&S.autoHl)S.flash={k,i,d,ts:Date.now()};save()}
+function pf(k,i,d){const P=S.p[k][i];P.f=Math.max(0,(P.f||0)+d);S[k].f=Math.max(0,S[k].f+d);save()}
+function tm(k){S[k].t++;if(S.running){S.clockMs=rem();S.running=false}S.tmShow=k;save()}
+function clock(){if(S.running){S.clockMs=rem();S.running=false}else if(S.clockMs>0){S.t0=Date.now();S.running=true}S.tmShow=null;save()}
 function setClock(){const [m,s]=$('tm').value.split(':').map(Number);S.running=false;S.clockMs=((m||0)*60+(s||0))*1000;save()}
 function setSport(x){S.sport=x;S.clockMs=x==='basket'?600000:0;S.running=false;save()}
 function setSet(w){S[w==='h'?'sh':'sa']++;S.h.s=S.a.s=0;S.h.t=S.a.t=0;save()}
-function reset(){if(confirm('Remettre le match à zéro ?')){const o=S;S={...def(),sport:o.sport,title:o.title,h:{...def().h,n:o.h.n,c:o.h.c},a:{...def().a,n:o.a.n,c:o.a.c}};
- ['h','a'].forEach(k=>S.p[k]=o.p[k].map(p=>({...p,pts:0})));S.clockMs=S.sport==='basket'?600000:0;save()}}
+function reset(){if(confirm('Remettre le match à zéro ?')){const o=S;S={...def(),sport:o.sport,title:o.title,autoHl:o.autoHl,h:{...def().h,n:o.h.n,c:o.h.c},a:{...def().a,n:o.a.n,c:o.a.c}};
+ ['h','a'].forEach(k=>S.p[k]=o.p[k].map(p=>({...p,pts:0,f:0})));S.clockMs=S.sport==='basket'?600000:0;save()}}
 const field=(k,f,v)=>{S[k][f]=v;save()};
 
 function renderCt(){
- if(document.activeElement&&document.activeElement.tagName==='INPUT')return updClock();
+ if(document.activeElement&&document.activeElement.tagName==='INPUT'&&document.activeElement.type!=='checkbox')return updClock();
  const v=S.sport==='volley';
- const players=k=>v?'':`<h3>Joueurs</h3>`+S.p[k].map((p,i)=>`<div class="row pr"><input style="width:46px" placeholder="n°" value="${esc(p.n)}" onchange="S.p['${k}'][${i}].n=this.value;save()"><input placeholder="Nom" value="${esc(p.name)}" onchange="S.p['${k}'][${i}].name=this.value;save()"><b style="min-width:24px;text-align:center">${p.pts}</b><button onclick="pl('${k}',${i},1)">+1</button><button onclick="pl('${k}',${i},2)">+2</button><button onclick="pl('${k}',${i},3)">+3</button><button onclick="pl('${k}',${i},-1)">−1</button></div>`).join('');
- const col=k=>`<div class="card"><div class="row"><input value="${esc(S[k].n)}" onchange="field('${k}','n',this.value)"><input type="color" style="width:50px" value="${S[k].c}" onchange="field('${k}','c',this.value)"></div>
+ const players=k=>v?'':`<h3>Joueurs</h3>`+S.p[k].map((p,i)=>`<div class="row pr"><input class="nm" placeholder="n°" value="${esc(p.n)}" onchange="S.p['${k}'][${i}].n=this.value;save()"><input placeholder="Nom" value="${esc(p.name)}" onchange="S.p['${k}'][${i}].name=this.value;save()"><b>${p.pts}</b><button onclick="pl('${k}',${i},1)">+1</button><button onclick="pl('${k}',${i},2)">+2</button><button onclick="pl('${k}',${i},3)">+3</button><button onclick="pl('${k}',${i},-1)">−1</button><button class="warn" title="Faute +1" onclick="pf('${k}',${i},1)">F${p.f||0}</button><button title="Faute −1" onclick="pf('${k}',${i},-1)">−F</button></div>`).join('');
+ const col=k=>`<div class="card"><div class="row" style="flex-wrap:nowrap"><input value="${esc(S[k].n)}" onchange="field('${k}','n',this.value)"><input type="color" style="width:50px" value="${S[k].c}" onchange="field('${k}','c',this.value)"></div>
  <div class="big-n">${S[k].s}</div><div style="text-align:center">
  ${v?'':`<button onclick="add('${k}','s',3)">+3</button><button onclick="add('${k}','s',2)">+2</button>`}<button onclick="add('${k}','s',1)">+1</button><button onclick="add('${k}','s',-1)">−1</button></div>
- <h3>Temps morts (${S[k].t})</h3><button onclick="add('${k}','t',1)">+</button><button onclick="add('${k}','t',-1)">−</button>
- ${v?`<button onclick="setSet('${k}')">Set gagné</button><button onclick="S.srv='${k}';save()">Service</button>`:`<h3>Fautes (${S[k].f})</h3><button onclick="add('${k}','f',1)">+</button><button onclick="add('${k}','f',-1)">−</button>`}
+ <h3>Temps morts (${S[k].t})</h3><button class="warn" onclick="tm('${k}')">Appeler un temps mort</button><button onclick="add('${k}','t',-1)">−</button>
+ ${v?`<button onclick="setSet('${k}')">Set gagné</button><button onclick="S.srv='${k}';save()">Service</button>`:`<h3>Fautes d’équipe (${S[k].f})</h3><button onclick="add('${k}','f',1)">+</button><button onclick="add('${k}','f',-1)">−</button>`}
  ${players(k)}</div>`;
  $('app').innerHTML=`<div class="row"><button class="${v?'':'big'}" onclick="setSport('basket')">Basket</button><button class="${v?'big':''}" onclick="setSport('volley')">Volley</button>
- <input value="${esc(S.title)}" onchange="S.title=this.value;save()"></div>
+ <input style="flex:1" value="${esc(S.title)}" onchange="S.title=this.value;save()"></div>
  ${v?'':`<h3>Chrono · <span id="cl" style="font-size:22px"></span></h3>
  <div class="row"><button id="pb" onclick="clock()"></button><input id="tm" style="width:90px" value="10:00"><button onclick="setClock()">Régler</button>
- <button onclick="S.period=Math.max(1,S.period-1);save()">Période −</button><button onclick="S.period++;save()">Période +</button>
- <button class="${S.showStats?'stop':'big'}" onclick="S.showStats=!S.showStats;save()">${S.showStats?'Masquer':'Afficher'} stats joueurs</button></div>`}
+ <button onclick="S.period=Math.max(1,S.period-1);save()">Période −</button><button onclick="S.period++;save()">Période +</button></div>
+ <div class="row" style="margin-top:6px"><button class="${S.showStats?'stop':'big'}" onclick="S.showStats=!S.showStats;save()">${S.showStats?'Masquer l’écran stats':'Afficher l’écran stats (mi-temps)'}</button>
+ <label><input type="checkbox" ${S.autoHl?'checked':''} onchange="S.autoHl=this.checked;save()">Afficher le marqueur après chaque panier</label></div>`}
+ ${S.tmShow?`<div class="row" style="margin-top:6px"><button class="stop" onclick="S.tmShow=null;save()">Fin du temps mort (retirer le bandeau)</button></div>`:''}
  <div class="grid" style="margin-top:10px">${col('h')}${col('a')}</div>
  <h3>&nbsp;</h3><button class="stop" onclick="reset()">Remise à zéro</button> <small>Espace = chrono</small>`;
  updClock();
