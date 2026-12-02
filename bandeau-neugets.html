@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bandeau Neugets</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#fff}
+/* ---------- OVERLAY ---------- */
+body.ov{background:transparent;overflow:hidden}
+.wrap{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.chip{background:#111c;padding:3px 14px;border-radius:12px 12px 0 0;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.bar{display:flex;align-items:stretch;background:#0b0f1ae6;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0008;font-weight:700}
+.team{display:flex;align-items:center;gap:18px;padding:0 20px;min-width:330px;border-bottom:7px solid var(--c);justify-content:space-between}
+.team.r{flex-direction:row-reverse}
+.n{font-size:30px;text-transform:uppercase;letter-spacing:1px}
+.s{font-size:58px;min-width:76px;text-align:center;background:var(--c);padding:0 10px;margin:8px -20px 8px 0;border-radius:6px}
+.team.r .s{margin:8px 0 8px -20px}
+.s.pop{animation:pop .5s}
+@keyframes pop{30%{transform:scale(1.35)}}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 26px;background:#000a;min-width:150px}
+.per{font-size:22px;color:#ffd166}.clk{font-size:46px;font-variant-numeric:tabular-nums}
+.sub{display:flex;gap:40px;font-size:18px;background:#0b0f1acc;padding:4px 22px;border-radius:0 0 10px 10px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff3;margin:0 2px;vertical-align:-1px}
+.dot.on{background:#ffd166}.dot.red{background:#ff4d4d}
+.stats{position:fixed;top:40px;left:50%;transform:translateX(-50%);display:flex;background:#0b0f1af0;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0008}
+.col{min-width:360px;padding:12px 22px 16px;border-top:8px solid var(--c)}
+.col+.col{border-left:1px solid #fff2}
+.col h4{font-size:26px;text-transform:uppercase;margin-bottom:6px}
+.pl{display:flex;gap:12px;font-size:24px;padding:3px 0}
+.pl i{font-style:normal;color:#9aa;min-width:34px}.pl span{flex:1}.pl b{color:#ffd166}
+/* ---------- CONTROL ---------- */
+body.ct{background:#14161c;padding:12px;font-size:14px}
+.ct h3{font-size:13px;color:#9aa;margin:10px 0 6px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.card{background:#1e222b;border-radius:8px;padding:10px}
+.ct button{background:#2f3645;color:#fff;border:0;border-radius:6px;padding:8px 11px;margin:2px;font-size:15px;cursor:pointer}
+.ct button:hover{background:#44506a}.ct button.big{background:#2a9d5c}.ct button.stop{background:#c0392b}
+.ct input{background:#0d0f14;color:#fff;border:1px solid #3a4152;border-radius:6px;padding:6px;width:100%;margin-bottom:4px}
+.ct input[type=color]{padding:0;height:28px}
+.row{display:flex;gap:6px;align-items:center}.big-n{font-size:34px;font-weight:700;text-align:center}
+.pr{margin-bottom:2px}.pr button{padding:5px 9px;margin:1px}.pr input{margin:0}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+const KEY='neugets-score', bc=new BroadcastChannel('neugets');
+const mkP=()=>Array.from({length:8},()=>({n:'',name:'',pts:0}));
+const def=()=>({sport:'basket',period:1,clockMs:600000,running:false,t0:0,sh:0,sa:0,srv:'h',showStats:false,
+ title:'UNSS · Journal des Neugets',p:{h:mkP(),a:mkP()},
+ h:{n:'Lycée',s:0,f:0,t:0,c:'#e63946'},a:{n:'Adversaire',s:0,f:0,t:0,c:'#1d70f5'}});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=def()}
+const mode=location.hash.includes('control')?'ct':'ov';
+document.body.className=mode;
+const rem=()=>S.running?Math.max(0,S.clockMs-(Date.now()-S.t0)):S.clockMs;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}bc.postMessage(S);render()}
+const per=()=>S.sport==='volley'?'Set '+(S.sh+S.sa+1):(S.period>4?'Prol.':'Q'+S.period);
+let prev={h:0,a:0};
+const dots=(n,max,cls)=>Array.from({length:max},(_,i)=>'<span class="dot '+(i<n?cls:'')+'"></span>').join('');
+
+function renderOv(){
+ const v=S.sport==='volley', pop=k=>S[k].s!==prev[k]?' pop':'';
+ const team=(k,r)=>`<div class="team${r?' r':''}" style="--c:${S[k].c}"><span class="n">${esc(S[k].n)}</span><span class="s${pop(k)}">${S[k].s}</span></div>`;
+ const sub=k=>(v?`Sets ${dots(S['s'+k],3,'on')} · `:`Fautes ${dots(S[k].f,5,S[k].f>=5?'red':'on')} · `)+`TM ${dots(S[k].t,v?2:3,'on')}${v&&S.srv===k?' 🏐':''}`;
+ const col=k=>{const r=S.p[k].filter(p=>p.n||p.name).sort((a,b)=>b.pts-a.pts);
+  return `<div class="col" style="--c:${S[k].c}"><h4>${esc(S[k].n)} · ${S[k].s} pts</h4>`+
+  (r.map(p=>`<div class="pl"><i>${esc(p.n)}</i><span>${esc(p.name)}</span><b>${p.pts}</b></div>`).join('')||'<div class="pl"><span>—</span></div>')+'</div>'};
+ $('app').innerHTML=`<div class="wrap"><div class="chip">${esc(S.title)}</div>
+ <div class="bar">${team('h')}<div class="mid"><div class="per">${per()}</div>${v?'':'<div class="clk">'+fmt(rem())+'</div>'}</div>${team('a',1)}</div>
+ <div class="sub"><span>${sub('h')}</span><span>${sub('a')}</span></div></div>`+
+ (S.showStats&&!v?`<div class="stats">${col('h')}${col('a')}</div>`:'');
+ prev={h:S.h.s,a:S.a.s};
+}
+const tickOv=()=>{const c=document.querySelector('.clk');if(c)c.textContent=fmt(rem())};
+
+/* ---- actions ---- */
+const add=(k,f,d)=>{S[k][f]=Math.max(0,S[k][f]+d);save()};
+function pl(k,i,d){const P=S.p[k][i];if(P.pts+d<0)return;P.pts+=d;S[k].s=Math.max(0,S[k].s+d);save()}
+function clock(){if(S.running){S.clockMs=rem();S.running=false}else if(S.clockMs>0){S.t0=Date.now();S.running=true}save()}
+function setClock(){const [m,s]=$('tm').value.split(':').map(Number);S.running=false;S.clockMs=((m||0)*60+(s||0))*1000;save()}
+function setSport(x){S.sport=x;S.clockMs=x==='basket'?600000:0;S.running=false;save()}
+function setSet(w){S[w==='h'?'sh':'sa']++;S.h.s=S.a.s=0;S.h.t=S.a.t=0;save()}
+function reset(){if(confirm('Remettre le match à zéro ?')){const o=S;S={...def(),sport:o.sport,title:o.title,h:{...def().h,n:o.h.n,c:o.h.c},a:{...def().a,n:o.a.n,c:o.a.c}};
+ ['h','a'].forEach(k=>S.p[k]=o.p[k].map(p=>({...p,pts:0})));S.clockMs=S.sport==='basket'?600000:0;save()}}
+const field=(k,f,v)=>{S[k][f]=v;save()};
+
+function renderCt(){
+ if(document.activeElement&&document.activeElement.tagName==='INPUT')return updClock();
+ const v=S.sport==='volley';
+ const players=k=>v?'':`<h3>Joueurs</h3>`+S.p[k].map((p,i)=>`<div class="row pr"><input style="width:46px" placeholder="n°" value="${esc(p.n)}" onchange="S.p['${k}'][${i}].n=this.value;save()"><input placeholder="Nom" value="${esc(p.name)}" onchange="S.p['${k}'][${i}].name=this.value;save()"><b style="min-width:24px;text-align:center">${p.pts}</b><button onclick="pl('${k}',${i},1)">+1</button><button onclick="pl('${k}',${i},2)">+2</button><button onclick="pl('${k}',${i},3)">+3</button><button onclick="pl('${k}',${i},-1)">−1</button></div>`).join('');
+ const col=k=>`<div class="card"><div class="row"><input value="${esc(S[k].n)}" onchange="field('${k}','n',this.value)"><input type="color" style="width:50px" value="${S[k].c}" onchange="field('${k}','c',this.value)"></div>
+ <div class="big-n">${S[k].s}</div><div style="text-align:center">
+ ${v?'':`<button onclick="add('${k}','s',3)">+3</button><button onclick="add('${k}','s',2)">+2</button>`}<button onclick="add('${k}','s',1)">+1</button><button onclick="add('${k}','s',-1)">−1</button></div>
+ <h3>Temps morts (${S[k].t})</h3><button onclick="add('${k}','t',1)">+</button><button onclick="add('${k}','t',-1)">−</button>
+ ${v?`<button onclick="setSet('${k}')">Set gagné</button><button onclick="S.srv='${k}';save()">Service</button>`:`<h3>Fautes (${S[k].f})</h3><button onclick="add('${k}','f',1)">+</button><button onclick="add('${k}','f',-1)">−</button>`}
+ ${players(k)}</div>`;
+ $('app').innerHTML=`<div class="row"><button class="${v?'':'big'}" onclick="setSport('basket')">Basket</button><button class="${v?'big':''}" onclick="setSport('volley')">Volley</button>
+ <input value="${esc(S.title)}" onchange="S.title=this.value;save()"></div>
+ ${v?'':`<h3>Chrono · <span id="cl" style="font-size:22px"></span></h3>
+ <div class="row"><button id="pb" onclick="clock()"></button><input id="tm" style="width:90px" value="10:00"><button onclick="setClock()">Régler</button>
+ <button onclick="S.period=Math.max(1,S.period-1);save()">Période −</button><button onclick="S.period++;save()">Période +</button>
+ <button class="${S.showStats?'stop':'big'}" onclick="S.showStats=!S.showStats;save()">${S.showStats?'Masquer':'Afficher'} stats joueurs</button></div>`}
+ <div class="grid" style="margin-top:10px">${col('h')}${col('a')}</div>
+ <h3>&nbsp;</h3><button class="stop" onclick="reset()">Remise à zéro</button> <small>Espace = chrono</small>`;
+ updClock();
+}
+function updClock(){const c=$('cl'),b=$('pb');if(c)c.textContent=fmt(rem());if(b){b.textContent=S.running?'Pause':'Démarrer';b.className=S.running?'stop':'big'}}
+
+const render=()=>mode==='ct'?renderCt():renderOv();
+bc.onmessage=e=>{S=e.data;render()};
+addEventListener('storage',e=>{if(e.key===KEY){S=JSON.parse(e.newValue);render()}});
+addEventListener('hashchange',()=>location.reload());
+if(mode==='ct')addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();clock()}});
+setInterval(()=>{
+ if(S.running&&rem()===0&&mode==='ct'){S.clockMs=0;S.running=false;save()}
+ mode==='ct'?updClock():tickOv()},200);
+render();
+</script></body></html>
